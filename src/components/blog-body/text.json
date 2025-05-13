@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blog_body_texts",
+  "info": {
+    "displayName": "Paragraph",
+    "icon": "pencil",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "ParagraphTitle": {
+      "type": "string"
+    },
+    "ParagraphBody": {
+      "type": "text",
+      "required": true
+    },
+    "ParagraphImage": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    }
+  }
+}

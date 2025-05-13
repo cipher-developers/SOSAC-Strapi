@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_blog_body_pictures",
+  "info": {
+    "displayName": "Picture",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "Pic": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    }
+  }
+}
