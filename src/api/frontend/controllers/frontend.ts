@@ -8,7 +8,7 @@ module.exports = ({ strapi }) => ({
         console.log("this route is called");
     
     try {
-      const filePath = path.join("D:/Work/Lubaan Roots/BackEnd/dist/src/extensions/documentation/documentation/1.0.0/full_documentation.json"
+      const filePath = path.join("src/extensions/documentation/documentation/1.0.0/full_documentation.json"
       );
       console.log(filePath);
       
