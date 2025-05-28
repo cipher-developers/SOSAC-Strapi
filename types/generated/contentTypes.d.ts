@@ -387,10 +387,13 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
   attributes: {
     Author: Schema.Attribute.String & Schema.Attribute.Required;
     AuthorImage: Schema.Attribute.Media<'images'>;
-    Body: Schema.Attribute.DynamicZone<
-      ['blog-body.picture', 'blog-body.text', 'blog-body.quote']
-    > &
-      Schema.Attribute.Required;
+    blogdetail1: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    blogdetail2: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    blogimg: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     CoverImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -399,7 +402,10 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::blog.blog'> &
       Schema.Attribute.Private;
+    Paragraph: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    Quote: Schema.Attribute.String;
+    RichText: Schema.Attribute.RichText;
     Slug: Schema.Attribute.UID & Schema.Attribute.Required;
     Title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
@@ -528,6 +534,9 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         number
       >;
     ProductDetails: Schema.Attribute.Text;
+    productimage: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
     publishedAt: Schema.Attribute.DateTime;
     Rating: Schema.Attribute.Decimal &
       Schema.Attribute.SetMinMax<

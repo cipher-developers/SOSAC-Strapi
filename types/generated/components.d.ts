@@ -3,11 +3,12 @@ import type { Schema, Struct } from '@strapi/strapi';
 export interface BlogBodyPicture extends Struct.ComponentSchema {
   collectionName: 'components_blog_body_pictures';
   info: {
+    description: '';
     displayName: 'Picture';
     icon: 'picture';
   };
   attributes: {
-    Pic: Schema.Attribute.Media<'images'>;
+    Pic: Schema.Attribute.Media<'images', true>;
   };
 }
 

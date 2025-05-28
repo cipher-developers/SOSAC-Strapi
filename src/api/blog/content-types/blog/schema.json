@@ -31,15 +31,6 @@
         "images"
       ]
     },
-    "Body": {
-      "type": "dynamiczone",
-      "components": [
-        "blog-body.picture",
-        "blog-body.text",
-        "blog-body.quote"
-      ],
-      "required": true
-    },
     "WrittenAt": {
       "type": "date"
     },
@@ -48,11 +39,54 @@
       "required": true
     },
     "AuthorImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
       "allowedTypes": [
         "images"
-      ],
+      ]
+    },
+    "blogimg": {
       "type": "media",
-      "multiple": false
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "blogdetail1": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "blogdetail2": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Quote": {
+      "type": "string"
+    },
+    "Paragraph": {
+      "type": "string"
+    },
+    "RichText": {
+      "type": "richtext"
     }
   }
 }

@@ -46,6 +46,16 @@
       "relation": "oneToMany",
       "target": "api::customer-review.customer-review",
       "mappedBy": "product"
+    },
+    "productimage": {
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ],
+      "type": "media",
+      "multiple": false
     }
   }
 }
