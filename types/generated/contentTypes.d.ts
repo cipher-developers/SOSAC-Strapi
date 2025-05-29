@@ -387,12 +387,6 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
   attributes: {
     Author: Schema.Attribute.String & Schema.Attribute.Required;
     AuthorImage: Schema.Attribute.Media<'images'>;
-    blogdetail1: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
-    blogdetail2: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
     blogimg: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     CoverImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
@@ -404,7 +398,6 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     Paragraph: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    Quote: Schema.Attribute.String;
     RichText: Schema.Attribute.RichText;
     Slug: Schema.Attribute.UID & Schema.Attribute.Required;
     Title: Schema.Attribute.String & Schema.Attribute.Required;

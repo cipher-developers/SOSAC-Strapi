@@ -57,31 +57,6 @@
         "audios"
       ]
     },
-    "blogdetail1": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
-    "blogdetail2": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
-    "Quote": {
-      "type": "string"
-    },
     "Paragraph": {
       "type": "string"
     },
