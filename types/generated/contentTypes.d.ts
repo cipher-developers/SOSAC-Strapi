@@ -373,41 +373,6 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
-  collectionName: 'blogs';
-  info: {
-    description: '';
-    displayName: 'Blog';
-    pluralName: 'blogs';
-    singularName: 'blog';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Author: Schema.Attribute.String & Schema.Attribute.Required;
-    AuthorImage: Schema.Attribute.Media<'images'>;
-    blogimg: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    CoverImage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Description: Schema.Attribute.Text & Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<'oneToMany', 'api::blog.blog'> &
-      Schema.Attribute.Private;
-    Paragraph: Schema.Attribute.String;
-    publishedAt: Schema.Attribute.DateTime;
-    RichText: Schema.Attribute.RichText;
-    Slug: Schema.Attribute.UID & Schema.Attribute.Required;
-    Title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    WrittenAt: Schema.Attribute.Date;
-  };
-}
-
 export interface ApiContactUsContactUs extends Struct.CollectionTypeSchema {
   collectionName: 'contact_uses';
   info: {
@@ -471,7 +436,6 @@ export interface ApiCustomerReviewCustomerReview
       'api::customer-review.customer-review'
     > &
       Schema.Attribute.Private;
-    product: Schema.Attribute.Relation<'manyToOne', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
     Rating: Schema.Attribute.Decimal &
       Schema.Attribute.SetMinMax<
@@ -492,13 +456,13 @@ export interface ApiCustomerReviewCustomerReview
   };
 }
 
-export interface ApiProductProduct extends Struct.CollectionTypeSchema {
-  collectionName: 'products';
+export interface ApiNews1News1 extends Struct.CollectionTypeSchema {
+  collectionName: 'news2';
   info: {
     description: '';
-    displayName: 'Product';
-    pluralName: 'products';
-    singularName: 'product';
+    displayName: 'News';
+    pluralName: 'news2';
+    singularName: 'news1';
   };
   options: {
     draftAndPublish: true;
@@ -507,46 +471,49 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    customer_reviews: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::customer-review.customer-review'
-    >;
-    Description: Schema.Attribute.Text & Schema.Attribute.Required;
+    Details: Schema.Attribute.Blocks;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::product.product'
-    > &
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::news1.news1'> &
       Schema.Attribute.Private;
-    Price: Schema.Attribute.Integer &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMax<
-        {
-          min: 0;
-        },
-        number
-      >;
-    ProductDetails: Schema.Attribute.Text;
-    productimage: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
+    NewsPhoto: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Paragraph: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    Rating: Schema.Attribute.Decimal &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 5;
-          min: 0;
-        },
-        number
-      >;
-    Title: Schema.Attribute.String & Schema.Attribute.Required;
+    Title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    VolumeOptions: Schema.Attribute.Enumeration<
-      ['Ten ml', 'Thirty ml', 'Bulk']
+  };
+}
+
+export interface ApiProjectProject extends Struct.CollectionTypeSchema {
+  collectionName: 'projects';
+  info: {
+    description: '';
+    displayName: 'Project';
+    pluralName: 'projects';
+    singularName: 'project';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::project.project'
     > &
-      Schema.Attribute.DefaultTo<'Ten ml'>;
+      Schema.Attribute.Private;
+    Paragraph: Schema.Attribute.String;
+    Photo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    ProjectDetails: Schema.Attribute.Blocks;
+    publishedAt: Schema.Attribute.DateTime;
+    Title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1063,10 +1030,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
-      'api::blog.blog': ApiBlogBlog;
       'api::contact-us.contact-us': ApiContactUsContactUs;
       'api::customer-review.customer-review': ApiCustomerReviewCustomerReview;
-      'api::product.product': ApiProductProduct;
+      'api::news1.news1': ApiNews1News1;
+      'api::project.project': ApiProjectProject;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

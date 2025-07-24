@@ -27,12 +27,6 @@
         "images"
       ]
     },
-    "product": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::product.product",
-      "inversedBy": "customer_reviews"
-    },
     "users_permissions_user": {
       "type": "relation",
       "relation": "manyToOne",

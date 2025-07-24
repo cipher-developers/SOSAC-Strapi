@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news2",
+  "info": {
+    "singularName": "news1",
+    "pluralName": "news2",
+    "displayName": "News",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "NewsPhoto": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Title": {
+      "type": "string"
+    },
+    "Paragraph": {
+      "type": "string"
+    },
+    "Details": {
+      "type": "blocks"
+    }
+  }
+}
