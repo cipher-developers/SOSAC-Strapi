@@ -471,10 +471,10 @@ export interface ApiNews1News1 extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Details: Schema.Attribute.Blocks;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::news1.news1'> &
       Schema.Attribute.Private;
+    NewsDetails: Schema.Attribute.RichText;
     NewsPhoto: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     Paragraph: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
@@ -509,6 +509,39 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     Paragraph: Schema.Attribute.String;
     Photo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     ProjectDetails: Schema.Attribute.Blocks;
+    publishedAt: Schema.Attribute.DateTime;
+    Title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiRecentNewsUpdateRecentNewsUpdate
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'recent_news';
+  info: {
+    description: '';
+    displayName: 'RecentNews';
+    pluralName: 'recent-news';
+    singularName: 'recent-news-update';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Caterogy: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Date: Schema.Attribute.String;
+    Img: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::recent-news-update.recent-news-update'
+    > &
+      Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     Title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -1034,6 +1067,7 @@ declare module '@strapi/strapi' {
       'api::customer-review.customer-review': ApiCustomerReviewCustomerReview;
       'api::news1.news1': ApiNews1News1;
       'api::project.project': ApiProjectProject;
+      'api::recent-news-update.recent-news-update': ApiRecentNewsUpdateRecentNewsUpdate;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
