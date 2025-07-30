@@ -28,8 +28,8 @@
     "Paragraph": {
       "type": "string"
     },
-    "Details": {
-      "type": "blocks"
+    "NewsDetails": {
+      "type": "richtext"
     }
   }
 }
