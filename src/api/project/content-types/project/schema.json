@@ -28,8 +28,8 @@
         "audios"
       ]
     },
-    "ProjectDetails": {
-      "type": "blocks"
+    "projectdetail": {
+      "type": "richtext"
     }
   }
 }

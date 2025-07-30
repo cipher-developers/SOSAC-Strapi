@@ -508,7 +508,7 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     Paragraph: Schema.Attribute.String;
     Photo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    ProjectDetails: Schema.Attribute.Blocks;
+    projectdetail: Schema.Attribute.RichText;
     publishedAt: Schema.Attribute.DateTime;
     Title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
