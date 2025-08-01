@@ -44,8 +44,8 @@ export default {
           },
         ],
         mode: "payment",
-        success_url: "http://localhost:3000/success",
-        cancel_url: "http://localhost:3000/cancel",
+        success_url: "http://localhost:5173?status=success",
+        cancel_url: "http://localhost:5173?status=cancel",
       });
 
       ctx.send({ id: session.id });
